@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मंडीसेतु | स्मार्ट शेतकरी बाजारपेठ</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans Devanagari","Mangal","Segoe UI",Arial,sans-serif;background:#f4f7f1;color:#26352b;font-variant-numeric:lining-nums tabular-nums}
+header{background:#12372a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:bold;color:#f6cb63}
+.logo span{color:inherit}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{color:#b7e28a}
+select,button,input{font:inherit}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#12372a,#3f8545);color:white}
+.hero h1{font-family:"Trebuchet MS","Noto Sans Devanagari","Mangal",Arial,sans-serif;font-size:56px;font-weight:800;letter-spacing:.5px;margin-bottom:15px;color:#fff1a8}
+.hero p{max-width:650px;line-height:1.7;font-family:"Trebuchet MS",Arial,sans-serif;font-size:17px;color:#e2f0e5}
+.btn{background:#d4edaa;color:#174d32;padding:12px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:20px}
+.hero .btn{background:#f4c95d;color:#174d32;font-family:"Trebuchet MS",Arial,sans-serif;font-size:16px}
+.hero .btn:hover{background:#e8b941}
+.container{padding:35px 6%}
+.section-title{margin-bottom:20px;color:#174d32;font-size:25px}
+.dashboard-title{color:#1d5e75;font-family:Georgia,"Times New Roman",serif}
+.assistant-title{color:#3976a8}
+#ai .assistant-title{color:#287755;font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif}
+#ai .panel{background:#f1f8ed;border:1px solid #add09f}
+#ai .panel h3{color:#287755}
+#group .section-title{color:#287644;font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif}
+#group .panel{background:#f1f8ed;border:1px solid #add09f}
+#group .panel h3{color:#287644}
+#group button{background:#8bbb74;color:#ffffff}
+#group button:hover{background:#287755;color:white}
+#buyers .section-title{color:#287755;font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif}
+#buyers .card{background:#f1f8ed;border:1px solid #add09f}
+#buyers .card h3{color:#287755}
+#tracking .section-title{color:#287755;font-family:"Noto Sans Devanagari","Mangal","Segoe UI",sans-serif}
+#tracking .panel{background:#f1f8ed;border:1px solid #add09f}
+#tracking .result{background:#e7f3df;border-left:4px solid #8bbb74}
+#tracking button{background:#8bbb74;color:#174d32}
+#tracking button:hover{background:#287755;color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#fffaf0;padding:22px;border-radius:12px;box-shadow:0 3px 12px #4a3f2a12}
+.available-crops-card,.markets-card,.buyer-network-card,.group-selling-card{background:#f8edcf}
+.card h3{margin:10px 0;color:#245d39}
+.card p{line-height:1.6;color:#59665b;font-size:14px}
+.big{font-size:27px;font-weight:bold;color:#287644;margin:8px 0}
+.panel{background:#fffaf0;padding:22px;border-radius:12px;margin-top:20px;box-shadow:0 3px 12px #4a3f2a12}
+input,select{padding:11px;border:1px solid #e0d4bd;border-radius:6px;width:100%;margin:7px 0;background:#fffaf0}
+.calculator-form h3{color:#174d32;font-family:"Trebuchet MS",Arial,sans-serif;margin-bottom:12px}
+.calculator-form label{display:block;color:#245d39;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:bold;margin-top:8px}
+.calculator-form input{background:#f4f8ef;border-color:#b9d1b3;font-family:"Trebuchet MS",Arial,sans-serif}
+.calculator-form input:focus{outline:2px solid #8bbd74;border-color:#287644}
+.calculator-form button{background:#287644;color:white;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:bold}
+.calculator-form button:hover{background:#174d32}
+#calculator .grid2>.panel:last-child h3{color:#174d32;font-family:"Trebuchet MS",Arial,sans-serif}
+#calculator .panel{background:#fafcf8}
+#calculator .result{background:#f3f8ef;border-left:4px solid #287644;font-family:"Trebuchet MS",Arial,sans-serif}
+button{background:#267244;color:white;padding:11px 18px;border:0;border-radius:6px;cursor:pointer}
+button:hover{background:#174d32}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e4e9e2;font-size:14px}
+th{background:#eaf3e6;color:#174d32}
+.green{color:#278047;font-weight:bold}
+.tag{background:#e7f5df;color:#24743e;padding:5px 9px;border-radius:15px;font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.result{background:#f1ead9;padding:15px;border-radius:8px;margin-top:15px;line-height:1.8}
+.chatbox{height:220px;overflow-y:auto;background:#fffaf0;padding:15px;border-radius:8px;margin:12px 0}
+.message{padding:10px;margin:8px 0;border-radius:8px;background:#e7f3df;line-height:1.5}
+.message.user{background:#dcebe9;text-align:right}
+footer{background:#174d32;color:white;text-align:center;padding:25px;margin-top:35px}
+.small{font-size:12px;color:#778278;margin-top:10px}
+.number,.big.number,input[type=number],td .number,#profitResult .number{font-family:"Segoe UI","Noto Sans Devanagari","Mangal",Arial,sans-serif;color:#287755;font-weight:800;font-variant-numeric:lining-nums tabular-nums}
+section{scroll-margin-top:20px}
+@media(max-width:600px){
+.hero h1{font-size:38px}
+header{justify-content:center}
+nav{justify-content:center}
+.container{padding:25px 4%}
+table{font-size:12px}
+th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌾 MANDI<span>SETU</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#market">Market Prices</a>
+    <a href="#calculator">Profit Calculator</a>
+    <a href="#ai">AI Assistant</a>
+    <a href="#group">Group Selling</a>
+    <a href="#buyers">Buyers</a>
+  </nav>
+  <select id="language" onchange="changeLanguage(this.value)" style="width:115px">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="mr" selected>मराठी</option>
+  </select>
+</header>
+
+<section class="hero" id="home">
+  <h1 id="heroTitle">स्मार्ट बाजारपेठ. योग्य निर्णय.</h1>
+  <p id="heroText">पारदर्शक बाजारभाव, AI माहिती, नफा अंदाज आणि थेट खरेदीदार संपर्काद्वारे शेतकऱ्यांना सक्षम बनवा.</p>
+  <button class="btn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">बाजारभाव पहा →</button>
+</section>
+
+<div class="container">
+  <h2 class="section-title dashboard-title">📊 Farmer Dashboard</h2>
+  <div class="cards">
+    <div class="card available-crops-card">
+      <h3>🌾 Available Crops</h3>
+      <div class="big number">6</div>
+      <p>Sample commodities in the demonstration market.</p>
+    </div>
+    <div class="card markets-card">
+      <h3>🏪 Markets</h3>
+      <div class="big number">4</div>
+      <p>Markets included in the sample comparison.</p>
+    </div>
+    <div class="card buyer-network-card">
+      <h3>🤝 Buyer Network</h3>
+      <div class="big number">3</div>
+      <p>Example buyer listings.</p>
+    </div>
+    <div class="card group-selling-card">
+      <h3>👨‍🌾 Group Selling</h3>
+      <div class="big">Open</div>
+      <p>Explore collective selling opportunities.</p>
+    </div>
+  </div>
+</div>
+
+<section class="container" id="market">
+<h2 class="section-title">🌱 Agricultural Market Prices</h2>
+<p>Compare sample commodity prices across markets.</p>
+
+<div class="panel">
+  <label>Select Commodity</label>
+  <select id="crop" onchange="showPrices()">
+    <option>Onion</option>
+    <option>Tomato</option>
+    <option>Wheat</option>
+    <option>Soybean</option>
+    <option>Maize</option>
+    <option>Sugarcane</option>
+  </select>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Market</th>
+        <th>Commodity</th>
+        <th>Price (₹/quintal)</th>
+        <th>Grade</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="priceTable"></tbody>
+  </table>
+  </div>
+  <p class="small">⚠ Demonstration data only. These are not live mandi prices. Verify actual prices and market dates before making selling decisions.</p>
+</div>
+</section>
+
+<section class="container" id="calculator">
+<h2 class="section-title">💰 Net Realization Calculator</h2>
+<div class="grid2">
+  <div class="panel calculator-form">
+    <h3>Calculate Your Estimated Returns</h3>
+    <label>Crop Selling Price (₹ per quintal)</label>
+    <input type="number" id="sellingPrice" placeholder="Enter selling price">
+    <label>Quantity (Quintals)</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+    <label>Transportation Cost (₹)</label>
+    <input type="number" id="transport" placeholder="Enter transport cost">
+    <label>Handling and Other Costs (₹)</label>
+    <input type="number" id="otherCost" placeholder="Enter other costs">
+    <button onclick="calculateProfit()">Calculate Returns</button>
+  </div>
+  <div class="panel">
+    <h3>Estimated Selling Summary</h3>
+    <div id="profitResult" class="result">
+      Enter your details to calculate estimated net realization.
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="container" id="ai">
+<h2 class="section-title assistant-title">🤖 MANDISETU AI Market Assistant</h2>
+<div class="panel">
+  <h3>Ask Your Agricultural Question</h3>
+  <p>Get simple guidance about market comparisons and selling decisions.</p>
+  <div class="chatbox" id="chat">
+    <div class="message">Namaste! Welcome to MANDISETU. Ask me about crop prices, market comparison or selling costs.</div>
+  </div>
+  <input id="question" placeholder="Example: Which market has a better onion price?">
+  <button onclick="askAI()">Ask Assistant</button>
+  <p class="small">Demo assistant using sample information. Connect the Gemini API to enable real AI-generated responses.</p>
+</div>
+</section>
+
+<section class="container" id="group">
+<h2 class="section-title">🤝 Collective Selling / FPO</h2>
+<div class="grid2">
+  <div class="panel">
+    <h3>Join a Farmer Group</h3>
+    <p>Farmers can combine their produce to explore bulk-selling opportunities.</p>
+    <input id="farmerName" placeholder="Farmer Name">
+    <input id="farmerCrop" placeholder="Crop Name">
+    <input id="farmerQty" type="number" placeholder="Quantity in Quintals">
+    <input id="farmerLocation" placeholder="Village / Location">
+    <button onclick="joinGroup()">Submit Group Request</button>
+  </div>
+  <div class="panel">
+    <h3>Group Requests</h3>
+    <div id="groupRequests">
+      <p>No group requests submitted yet.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="container" id="buyers">
+<h2 class="section-title">🏪 Buyer Connectivity</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Buyer 1</h3>
+    <p>Commodity: Onion</p>
+    <p>Location: Pune</p>
+    <span class="tag">Demo listing</span>
+    <button onclick="contactBuyer('Buyer 1')">Contact Buyer</button>
+  </div>
+  <div class="card">
+    <h3>Buyer 2</h3>
+    <p>Commodity: Tomato</p>
+    <p>Location: Nashik</p>
+    <span class="tag">Demo listing</span>
+    <button onclick="contactBuyer('Buyer 2')">Contact Buyer</button>
+  </div>
+  <div class="card">
+    <h3>Buyer 3</h3>
+    <p>Commodity: Soybean</p>
+    <p>Location: Sangli</p>
+    <span class="tag">Demo listing</span>
+    <button onclick="contactBuyer('Buyer 3')">Contact Buyer</button>
+  </div>
+</div>
+</section>
+
+<section class="container" id="tracking">
+<h2 class="section-title">📦 Order Tracking</h2>
+<div class="panel">
+  <label>Enter Demo Order ID</label>
+  <input id="orderId" placeholder="Example: MS1001">
+  <button onclick="trackOrder()">Track Order</button>
+  <div id="orderResult" class="result">Your order status will appear here.</div>
+</div>
+</section>
+
+<footer>
+  <h2>🌾 MANDISETU</h2>
+  <p>Connecting Farmers. Creating Transparent Markets.</p>
+  <p style="margin-top:12px">© 2026 MANDISETU | Farmer Empowerment Platform</p>
+</footer>
+
+<script>
+// SAMPLE MARKET DATA - Replace with verified API data.
+const markets = {
+  Onion:[
+    ["Pune","Onion",1800,"Grade A"],
+    ["Nashik","Onion",2100,"Grade A"],
+    ["Sangli","Onion",1950,"Grade B"],
+    ["Kolhapur","Onion",2000,"Grade A"]
+  ],
+  Tomato:[
+    ["Pune","Tomato",2200,"Grade A"],
+    ["Nashik","Tomato",2500,"Grade A"],
+    ["Sangli","Tomato",2000,"Grade B"],
+    ["Kolhapur","Tomato",2300,"Grade A"]
+  ],
+  Wheat:[
+    ["Pune","Wheat",2600,"Grade A"],
+    ["Nashik","Wheat",2450,"Grade B"],
+    ["Sangli","Wheat",2550,"Grade A"],
+    ["Kolhapur","Wheat",2500,"Grade A"]
+  ],
+  Soybean:[
+    ["Pune","Soybean",4400,"Grade A"],
+    ["Nashik","Soybean",4250,"Grade B"],
+    ["Sangli","Soybean",4550,"Grade A"],
+    ["Kolhapur","Soybean",4300,"Grade A"]
+  ],
+  Maize:[
+    ["Pune","Maize",2200,"Grade A"],
+    ["Nashik","Maize",2150,"Grade B"],
+    ["Sangli","Maize",2300,"Grade A"],
+    ["Kolhapur","Maize",2250,"Grade A"]
+  ],
+  Sugarcane:[
+    ["Pune","Sugarcane",3200,"Grade A"],
+    ["Nashik","Sugarcane",3100,"Grade A"],
+    ["Sangli","Sugarcane",3300,"Grade A"],
+    ["Kolhapur","Sugarcane",3250,"Grade A"]
+  ]
+};
+
+function showPrices(){
+  const crop=document.getElementById("crop").value;
+  const rows=markets[crop];
+  document.getElementById("priceTable").innerHTML=rows.map(row=>`
+    <tr>
+      <td>${row[0]}</td>
+      <td>${row[1]}</td>
+      <td class="green"><span class="number">₹${row[2]}</span></td>
+      <td>${row[3]}</td>
+      <td>Demo date: <span class="number">09 Dec 2026</span></td>
+    </tr>
+  `).join("");
+}
+showPrices();
+
+function calculateProfit(){
+  const price=Number(document.getElementById("sellingPrice").value);
+  const qty=Number(document.getElementById("quantity").value);
+  const transport=Number(document.getElementById("transport").value)||0;
+  const other=Number(document.getElementById("otherCost").value)||0;
+
+  if(price<=0||qty<=0){
+    alert("Please enter a valid selling price and quantity.");
+    return;
+  }
+
+  const total=price*qty;
+  const costs=transport+other;
+  const net=total-costs;
+
+  document.getElementById("profitResult").innerHTML=`
+    <h3>Estimated Results</h3>
+    Total Selling Value: <span class="number">₹${total.toLocaleString("en-IN")}</span><br>
+    Transportation: <span class="number">₹${transport.toLocaleString("en-IN")}</span><br>
+    Other Costs: <span class="number">₹${other.toLocaleString("en-IN")}</span><br>
+    <hr>
+    <strong>Estimated Net Realization: <span class="number">₹${net.toLocaleString("en-IN")}</span></strong>
+    <br><small>Estimate only. This is not a guaranteed profit.</small>
+  `;
+}
+
+function askAI(){
+  const input=document.getElementById("question");
+  const q=input.value.trim();
+  if(!q)return;
+
+  const chat=document.getElementById("chat");
+  chat.innerHTML+=`<div class="message user">${escapeHTML(q)}</div>`;
+
+  let answer="Compare the market prices, transport costs, crop quality and quantity before selecting a market. These demo suggestions are not based on live market information.";
+
+  const lower=q.toLowerCase();
+
+  if(lower.includes("onion")){
+    answer="For onion, check the displayed sample prices for Pune, Nashik, Sangli and Kolhapur. Compare transport expenses before choosing a market. Connect Gemini for contextual AI recommendations.";
+  }else if(lower.includes("profit")||lower.includes("cost")){
+    answer="Use the Net Realization Calculator to estimate your returns after transportation and handling expenses.";
+  }else if(lower.includes("buyer")){
+    answer="Visit the Buyer Connectivity section to explore example buyer listings. Verify buyer identity and terms before any transaction.";
+  }else if(lower.includes("group")||lower.includes("fpo")){
+    answer="Collective selling through an FPO can help farmers explore bulk-selling opportunities and negotiate collectively.";
+  }
+
+  chat.innerHTML+=`<div class="message">${answer}</div>`;
+  chat.scrollTop=chat.scrollHeight;
+  input.value="";
+}
+
+function escapeHTML(text){
+  return text.replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function joinGroup(){
+  const name=document.getElementById("farmerName").value.trim();
+  const crop=document.getElementById("farmerCrop").value.trim();
+  const qty=Number(document.getElementById("farmerQty").value);
+  const location=document.getElementById("farmerLocation").value.trim();
+
+  if(!name||!crop||qty<=0||!location){
+    alert("Please complete all group request details.");
+    return;
+  }
+
+  const box=document.getElementById("groupRequests");
+  const item=document.createElement("div");
+  item.className="message";
+  item.textContent=`${name} | ${crop} | ${qty} Quintals | ${location} | Request Submitted`;
+  box.appendChild(item);
+
+  document.getElementById("farmerName").value="";
+  document.getElementById("farmerCrop").value="";
+  document.getElementById("farmerQty").value="";
+  document.getElementById("farmerLocation").value="";
+
+  alert("Demo group request submitted!");
+}
+
+function contactBuyer(name){
+  alert("You selected "+name+". Buyer contact and verification services need to be connected to the backend.");
+}
+
+function trackOrder(){
+  const id=document.getElementById("orderId").value.trim();
+  const result=document.getElementById("orderResult");
+
+  if(!id){
+    alert("Enter an order ID.");
+    return;
+  }
+
+  if(id==="MS1001"){
+    result.innerHTML="Order ID: MS1001<br>Status: <span class='green'>Request Received</span><br>Demo transaction – not a real order.";
+  }else{
+    result.textContent="No matching demo order found. Try MS1001.";
+  }
+}
+
+function changeLanguage(lang){
+  const translations={
+    en:["Smart Markets. Better Decisions.","Empowering farmers with transparent agricultural market prices, AI-powered insights, profit estimation and direct buyer connections."],
+    mr:["स्मार्ट बाजारपेठ. योग्य निर्णय.","पारदर्शक बाजारभाव, AI माहिती, नफा अंदाज आणि थेट खरेदीदार संपर्काद्वारे शेतकऱ्यांना सक्षम बनवा."],
+    hi:["स्मार्ट बाजार। बेहतर निर्णय।","पारदर्शी बाजार भाव, AI जानकारी, लाभ अनुमान और सीधे खरीदार संपर्क के माध्यम से किसानों को सशक्त बनाना।"]
+  };
+  document.getElementById("heroTitle").textContent=translations[lang][0];
+  document.getElementById("heroText").textContent=translations[lang][1];
+}
+</script>
+
+</body>
+</html>
